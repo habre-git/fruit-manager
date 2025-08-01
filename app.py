@@ -19,6 +19,18 @@ with st.sidebar:
         ecrire_inventaire(inventaire)
         ecrire_tresorerie(tresorerie)
 
+    st.header("Récolter des Fruits")
+    fruit_recolter = st.selectbox(
+        "Choisir un fruit à récolter", list(inventaire.keys()), key="recolter"
+    )
+    quantite_recolter = st.number_input(
+        "Quantité à récolter", min_value=1, step=1, key="quantite_recolter"
+    )
+
+    if st.button("Récolter"):
+        recolter(inventaire, fruit_recolter, quantite_recolter)
+        ecrire_inventaire(inventaire)
+
 
 st.header("Trésorerie")
 st.metric(label="Montant disponible", value=f"{tresorerie:.2f} $")
